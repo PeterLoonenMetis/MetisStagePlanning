@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stagiaire Rooster - Metis Onderwijsadvies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Stagiaire Rooster</h1>
+            <p class="subtitle">Metis Onderwijsadvies</p>
+        </header>
+
+        <div class="interns-info">
+            <div class="intern-card">
+                <h3>Sofie Graaumans</h3>
+                <p><strong>Periode:</strong> 13 januari - 15 juli 2026</p>
+                <p><strong>Stagedagen:</strong> Dinsdag, Woensdag</p>
+            </div>
+            <div class="intern-card">
+                <h3>Lynn Leuverink</h3>
+                <p><strong>Periode:</strong> 1 februari - 15 juli 2026</p>
+                <p><strong>Stagedagen:</strong> Dinsdag, Donderdag, Vrijdag</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="prevWeek" class="btn btn-secondary">← Vorige week</button>
+            <h2 id="weekTitle"></h2>
+            <button id="nextWeek" class="btn btn-secondary">Volgende week →</button>
+        </div>
+
+        <div class="schedule-container">
+            <table id="scheduleTable" class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Stagiaire</th>
+                        <th>Dag</th>
+                        <th>Datum</th>
+                        <th>Tijd</th>
+                        <th>Activiteit</th>
+                        <th>Collega</th>
+                        <th>Locatie</th>
+                        <th>Acties</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div id="activityModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Activiteit toevoegen</h2>
+                <form id="activityForm">
+                    <input type="hidden" id="editIndex">
+
+                    <div class="form-group">
+                        <label for="internSelect">Stagiaire:</label>
+                        <select id="internSelect" required>
+                            <option value="">Selecteer stagiaire</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateSelect">Datum:</label>
+                        <select id="dateSelect" required>
+                            <option value="">Selecteer datum</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityInput">Activiteit:</label>
+                        <input type="text" id="activityInput" required placeholder="Bijv. Meelopen met gesprek">
+                    </div>
+
+                    <div class="form-group time-inputs">
+                        <div class="time-field">
+                            <label for="startTimeInput">Starttijd:</label>
+                            <input type="time" id="startTimeInput" placeholder="09:00">
+                        </div>
+                        <div class="time-field">
+                            <label for="endTimeInput">Eindtijd:</label>
+                            <input type="time" id="endTimeInput" placeholder="17:00">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="colleagueSelect">Collega:</label>
+                        <select id="colleagueSelect" required>
+                            <option value="">Selecteer collega</option>
+                            <option value="Rachel Davies">Rachel Davies</option>
+                            <option value="Simone den Toonder">Simone den Toonder</option>
+                            <option value="Renee van Deursen">Renee van Deursen</option>
+                            <option value="Peter Loonen">Peter Loonen</option>
+                            <option value="Ilona Mathijsen">Ilona Mathijsen</option>
+                            <option value="Marion van Neerven">Marion van Neerven</option>
+                            <option value="Lisa van der Pol">Lisa van der Pol</option>
+                            <option value="Natascha Rakic">Natascha Rakic</option>
+                            <option value="Marleen Soetens">Marleen Soetens</option>
+                            <option value="Jans Steendam">Jans Steendam</option>
+                            <option value="Floor van Venrooij">Floor van Venrooij</option>
+                            <option value="Sabina van de Waterbeemd">Sabina van de Waterbeemd</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="locationSelect">Locatie:</label>
+                        <select id="locationSelect" required>
+                            <option value="Kantoor">Kantoor</option>
+                            <option value="Thuiswerk">Thuiswerk</option>
+                            <option value="Extern">Extern</option>
+                        </select>
+                    </div>
+
+                    <div id="externalLocationFields" class="form-group" style="display: none;">
+                        <label for="cityInput">Plaats:</label>
+                        <input type="text" id="cityInput" placeholder="Bijv. Amsterdam">
+
+                        <label for="streetInput" style="margin-top: 10px; display: block;">Straat:</label>
+                        <input type="text" id="streetInput" placeholder="Bijv. Hoofdstraat 123">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Opslaan</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary">Annuleren</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- App Script -->
+    <script src="script.js"></script>
+</body>
+</html>
